@@ -1,0 +1,1 @@
+## `EventSourcedAggregate<T>`
