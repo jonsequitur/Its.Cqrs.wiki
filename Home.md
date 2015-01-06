@@ -1,4 +1,4 @@
-## Projects within Its.Cqrs
+## What projects make up Its.Cqrs?
 
 ### [[Its.Domain]]
 
