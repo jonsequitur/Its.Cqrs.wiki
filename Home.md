@@ -1,3 +1,34 @@
+
+## Overview
+
+* [[Aggregates|EventSourcedAggregate]], commands, events
+
+* [[Read models / projections|Projections]]
+
+* [[Command authorization|CommandAuthorization]]
+
+* [[Command validation|CommandValidation]]
+
+* [[Command scheduling|CommandScheduling]]
+
+* [[Reservation service|ReservationService]]: unique values and pools of reserved values
+
+* [[Clocks|Clock]]
+
+* Snapshots
+
+* Testing
+
+* Conventions, type discovery, and dependency injection
+
+* Event bus
+
+* Serialization
+
+* [[Primitive obsession|PrimitiveObsession]]
+
+* ETags and idempotency
+
 ## What projects make up Its.Cqrs?
 
 ### [[Its.Domain]]
