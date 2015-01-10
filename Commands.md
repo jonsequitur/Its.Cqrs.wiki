@@ -65,7 +65,7 @@ var validationReport = account.Validate(withdrawFunds);
 
 The `ValidationReport` allows you to see details about all of the failed validation rules and use that information as needed.
 
-When applying the command, however, validation failures result in a `CommandValidationException`, which contains a `ValidationReport`.
+When applying the command, however, any validation failures will result in a `CommandValidationException` being thrown. The exception contains a `ValidationReport`.
 
 (For more information regarding the validation library used in these examples, have a look at [Its.Validation](https://github.com/jonsequitur/Its.Validation).)
 
