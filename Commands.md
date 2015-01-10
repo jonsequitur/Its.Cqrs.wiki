@@ -16,13 +16,13 @@ Its.Cqrs uses command classes (deriving from `ICommand<T>` or `Command<T>`) inst
 
 The primary responsibility of a command class is to perform validation checks, including validation of business rules. When a command is applied to an aggregate, a number of checks are performed:
 
-* Idemptotency: Has this exact command instance been applied to the aggregate in the past?
+* **Idemptotency**: Has this exact command instance been applied to the aggregate in the past?
 
-* Authorization: Is the sender of the command authorized, as defined by the domain, to perform this command?
+* **Authorization**: Is the sender of the command authorized, as defined by the domain, to perform this command?
 
-* Applicability to the current version of the aggregate: By setting `Command<T>.AppliesToVersion` a command can be pre-emptively invalidated by changes to the aggregate that may happen before the command is applied. (This is separate from the usual concurrency control provided by the event store, and is mostly used when scheduling commands for future delivery.)
+* **Applicability to the current version of the aggregate**: By setting `Command<T>.AppliesToVersion` a command can be pre-emptively invalidated by changes to the aggregate that may happen before the command is applied. (This is separate from the usual concurrency control provided by the event store, and is mostly used when scheduling commands for future delivery.)
 
-* Self-validation: `Command<T>.CommandValidator` provides a way for a command class to expose validation of its own state, analagous to input or parameter validation. This check is generally performed before an aggregate is sourced from the event store. Here's an example from `Sample.Banking.Domain.WithdrawFunds`: 
+* **Self-validation**: `Command<T>.CommandValidator` provides a way for a command class to expose validation of its own state, analagous to input or parameter validation. This check is generally performed before an aggregate is sourced from the event store. Here's an example from `Sample.Banking.Domain.WithdrawFunds`: 
 
 ```
 public override IValidationRule CommandValidator
@@ -35,7 +35,7 @@ public override IValidationRule CommandValidator
 }
 ```
 
-* Validation against the aggregate: `ICommand<T>.Validator` provides a second validator that allows the command to be validated against the state of the aggregate once it has been sourced from the event store. Here's an example:
+* **Validation against the aggregate**: `ICommand<T>.Validator` provides a second validator that allows the command to be validated against the state of the aggregate once it has been sourced from the event store. Here's an example:
 
 ```
 public override IValidationRule<CheckingAccount> Validator
