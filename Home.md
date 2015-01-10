@@ -1,7 +1,7 @@
 
 ## Overview
 
-* [[Aggregates|EventSourcedAggregate]], commands, events
+* [[Aggregates|EventSourcedAggregate]], [[commands|Commands]], [[events|Events]]
 
 * [[Read models / projections|Projections]]
 
@@ -15,13 +15,13 @@
 
 * [[Clocks|Clock]]
 
-* Snapshots
+* [[Snapshots|Snapshots]]
 
-* Testing
+* [[Testing|Its.Domain.Testing]]
 
 * Conventions, type discovery, and dependency injection
 
-* Event bus
+* [[Event bus|IEventBus]]
 
 * Serialization
 
