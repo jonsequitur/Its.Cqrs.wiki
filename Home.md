@@ -7,7 +7,7 @@
 
 * [[Command authorization|CommandAuthorization]]
 
-* [[Command validation|Commands#Validation]]
+* [[Command validation|Commands#command-validation]]
 
 * [[Command scheduling|CommandScheduling]]
 
