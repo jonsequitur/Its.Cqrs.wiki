@@ -2,7 +2,7 @@
 
 Every transition in a process modeled using an [[aggregate|EventSourcedAggregate]] starts with a command being sent to an aggregate. The command models the intent for the change:
 
-```
+```csharp
 	var withdrawFunds = new WithdrawFunds {
 		Amount = 10.00m
 	};
@@ -24,7 +24,7 @@ The primary responsibility of a command class is to perform validation checks, i
 
 * **Self-validation**: `Command<T>.CommandValidator` provides a way for a command class to expose validation of its own state, analagous to input or parameter validation. This check is generally performed before an aggregate is sourced from the event store. Here's an example from `Sample.Banking.Domain.WithdrawFunds`: 
 
-```
+```csharp
 public override IValidationRule CommandValidator
 {
     get
@@ -37,7 +37,7 @@ public override IValidationRule CommandValidator
 
 * **Validation against the aggregate**: `ICommand<T>.Validator` provides a second validator that allows the command to be validated against the state of the aggregate once it has been sourced from the event store. Here's an example:
 
-```
+```csharp
 public override IValidationRule<CheckingAccount> Validator
 {
     get
@@ -59,7 +59,7 @@ public override IValidationRule<CheckingAccount> Validator
 
 It's worth noting that these validators are exposed as properties so that you can do a validation check without actually applying a command, for example to provide feedback via a UI or API about what actions are allowed or what parameters are incorrect:
 
-```
+```csharp
 var validationReport = account.Validate(withdrawFunds);
 ```
 
