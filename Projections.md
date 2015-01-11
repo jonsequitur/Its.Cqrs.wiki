@@ -10,7 +10,8 @@ Its.Cqrs has a number of classes for creating projectors:
 
 * You can implement `IUpdateProjectionWhen<T>`. Using this interface, multiple handlers for different event types can be declared on the same class.
 
-* You can call `Projector.Create<T>` and create a handler for a single event type.
+* You can call `Projector.Create<T>` and create a handler for a single event type to create an anonymous instance of `IUpdateProjectionWhen<T>`.
 
-In all cases, subscribing to an event supertype, e.g. IEvent<T>, will allow you to subscribe to all of its subtypes.
+* You can call `Projector.CreateFor<T>` to create an anonymous duck-typed projector, which is not constrained to handle events of type `IEvent`. This can be useful in projects that create projections but have no need to reference your domain. (`Projector.Create<T>` and `Projector.CreateFor<T>` may be merged in the future [#18](https://github.com/jonsequitur/Its.Cqrs/issues/18).)
 
+* You can call `Projector.CreateDynamic` to create an anonymous projector that receives events as dynamic objects.
