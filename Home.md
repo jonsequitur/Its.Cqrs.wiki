@@ -5,7 +5,7 @@
 
 * [[Read models / projections|Projections]]
 
-* [[Command authorization|CommandAuthorization]]
+* [[Command authorization|Commands#command-authorization]]
 
 * [[Command validation|Commands#command-validation]]
 

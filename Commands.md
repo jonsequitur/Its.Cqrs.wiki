@@ -1,6 +1,6 @@
 ## Commands
 
-Every transition in a process modeled using an [[aggregate|EventSourcedAggregate]] starts with a command being sent to an aggregate. The command models the intent for the change:
+Every transition in a process modeled using an [[aggregate|EventSourcedAggregate]] starts with a command being sent to an aggregate. The command models the intent for the change in the domain:
 
 ```csharp
 	var withdrawFunds = new WithdrawFunds {
@@ -68,4 +68,37 @@ The `ValidationReport` allows you to see details about all of the failed validat
 When applying the command, however, any validation failures will result in a `CommandValidationException` being thrown. The exception contains a `ValidationReport`.
 
 (For more information regarding the validation library used in these examples, have a look at [Its.Validation](https://github.com/jonsequitur/Its.Validation).)
+
+### Command authorization
+
+The `ICommand` interface carries a `Principal` property which is used for authorizing the command when it's applied. How this `IPrincipal` is actually evaluated is quite flexible, since it may make sense sometimes to keep the authorization rules with the command class, and at other times to define an application-level policy.
+
+If your command inherits `Command<T>`, you can override the `Authorize` method. This provides the most granularity.
+
+At the other end of the spectrum, you can set up authorization for all `Command<T>`-derived commands for an aggregate by setting the static `Command<T>.AuthorizeDefault` delegate:
+
+```csharp
+Command<BankAccount>.AuthorizeDefault = (account, command) => account.Principal.IsAuthorizedTo(command);
+```
+
+(This is actually the default implementation, but you can make look up your authorization rules in whatever way you need.)
+
+If you're testing and you want to disable all authorization checks for commands inheriting `Command<T>`, you can do this:
+
+```csharp
+Command<BankAccount>.AuthorizeDefault = (account, command) => true;
+```
+
+So what's that `IsAuthorizedTo` method above? This is an extension method that provides access to `Its.Domain`'s authorization API, which looks like this:
+
+```csharp
+AuthorizationFor<Customer>
+    .ToApply<Cancel>
+    .ToA<Order>
+    .Requires((customer, cancel, order) => order.CustomerId == customer.Id);
+AuthorizationFor<Customer>
+    .ToApply<SuspendAccount>
+    .ToA<CustomerAccount>
+    .IsDenied();
+``` 
 
