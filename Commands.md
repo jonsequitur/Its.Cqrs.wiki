@@ -71,7 +71,9 @@ When applying the command, however, any validation failures will result in a `Co
 
 ### Command authorization
 
-The `ICommand` interface carries a `Principal` property which is used for authorizing the command when it's applied. How this `IPrincipal` is actually evaluated is quite flexible, since it may make sense sometimes to keep the authorization rules with the command class, and at other times to define an application-level policy.
+The `ICommand` interface carries a `Principal` property which is used for authorizing the command when it's applied. When a command is applied and the authorization check fails, a `CommandAuthorizationException` is thrown. **Denying authorization is the default behavior of all commands in the system**, until you provide authorization rules for your commands via one of several approaches. 
+
+How the `ICommand.Principal` is actually evaluated is quite flexible, since it may make sense at times to keep the authorization rules with the command class, and at other times to define an application-level policy.
 
 If your command inherits `Command<T>`, you can override the `Authorize` method. This provides the most granularity.
 
@@ -81,7 +83,7 @@ At the other end of the spectrum, you can set up authorization for all `Command<
 Command<BankAccount>.AuthorizeDefault = (account, command) => account.Principal.IsAuthorizedTo(command);
 ```
 
-(This is actually the default implementation, but you can make look up your authorization rules in whatever way you need.)
+(This is actually the default implementation, but you can use this to look up your authorization rules in whatever way you need.)
 
 If you're testing and you want to disable all authorization checks for commands inheriting `Command<T>`, you can do this:
 
@@ -102,3 +104,4 @@ AuthorizationFor<Customer>
     .IsDenied();
 ``` 
 
+You can use this API to create authorization policies and keep the complete set of authorization rules together in one place. This may be an organizational preference.
