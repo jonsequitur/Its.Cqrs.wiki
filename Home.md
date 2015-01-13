@@ -9,7 +9,7 @@
 
 * [[Command validation|Commands#command-validation]]
 
-* [[Command scheduling|CommandScheduling]]
+* [[Command scheduling|Commands#command-scheduling]]
 
 * [[Reservation service|ReservationService]]: unique values and pools of reserved values
 
@@ -23,11 +23,14 @@
 
 * [[Event bus|IEventBus]]
 
-* Serialization
+* [[Serialization|Serialization]]
 
 * [[Primitive obsession|PrimitiveObsession]]
 
 * ETags and idempotency
+
+* [[Optional command properties|Optional]]
+
 
 ## What projects make up Its.Cqrs?
 
@@ -51,7 +54,7 @@ This project allows you to expose your domain commands by convention via ASP.NET
 
 ### [[Its.Domain.Sql]]
 
-This project provides Microsoft SQL Server-backed implementations for an event store, read model databases, command scheduler, and reservation service.
+This project provides Microsoft SQL Server-backed implementations for an event store, read model databases, command scheduler, and reservation service. It also supports building projections based on your event store.
 
 ### [[Its.Domain.Testing]]
 
