@@ -7,7 +7,6 @@ Its.Cqrs has a few classes to help avoid [primitive obsession](http://c2.com/cgi
 ```csharp
 public class EmailAddress : String<EmailAddress>
 {
-
     public EmailAddress(string value) : base(value, StringComparison.OrdinalIgnoreCase)
     {
         if (!IsValid(value))
