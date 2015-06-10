@@ -1,6 +1,6 @@
 ## EventSourcedAggregate
 
-The `EventSourcedAggregate<T>` class is used to model [aggregates](http://martinfowler.com/bliki/DDD_Aggregate.html) represented as a sequences of domain events, that are materialized in memory using those events. This process ("[event sourcing](http://martinfowler.com/eaaDev/EventSourcing.html)") is used regardless of where the events are stored and makes the aggregate code independent of the storage mechanism.
+The `EventSourcedAggregate<T>` class is used to model [aggregates](http://martinfowler.com/bliki/DDD_Aggregate.html) represented as sequences of domain events, that are materialized in memory using those events. This process ("[event sourcing](http://martinfowler.com/eaaDev/EventSourcing.html)") is used regardless of where the events are stored and makes the aggregate code independent of the storage mechanism.
 
 Instantiating a pre-existing `EventSourcedAggregate<T>` requires passing its event history to the constructor. Each event's `Event<T>.Update` method is called in turn, with the aggregate instance passed in, so that its state can be built up.
 
