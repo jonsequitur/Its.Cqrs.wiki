@@ -9,6 +9,8 @@
 
 * [[Command validation|Commands#command-validation]]
 
+* [[Command handling|Command-handling]]
+
 * [[Command scheduling|Command-scheduling]]
 
 * [[Reservation service|ReservationService]]: unique values and pools of reserved values
