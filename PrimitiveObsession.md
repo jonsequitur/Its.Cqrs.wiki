@@ -1,6 +1,6 @@
 ## Primitive obsession
 
-Its.Cqrs has a few classes to help avoid [primitive obsession](http://c2.com/cgi/wiki?PrimitiveObsession) in your domain code.
+Its.Domain has a few classes to help avoid [primitive obsession](http://c2.com/cgi/wiki?PrimitiveObsession) in your domain code.
 
 **`String<T>`** allows you to create string-like value objects that are less open-ended and more purposeful than strings. They behave much like strings, but can enforce validation via their constructor so that they can never be created in an invalid state.
 
