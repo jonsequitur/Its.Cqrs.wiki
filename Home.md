@@ -15,7 +15,7 @@
 
 * [[Reservation service|ReservationService]]: unique values and pools of reserved values
 
-* [[Clocks|Clock]]
+* [[Clocks|Clocks]]
 
 * [[Snapshots|Snapshots]]
 
