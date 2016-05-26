@@ -29,7 +29,7 @@
 
 * [[Primitive obsession|PrimitiveObsession]]
 
-* ETags and idempotency
+* [[ETags and idempotency|EtagsAndIdempotency]]
 
 * [[Optional command properties|Optional]]
 
